@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLASTY - Guida alla Plastica & Agenda 2030</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 50%, #fffde7 100%);
+      --card-bg: #ffffff;
+      --primary: #0288d1;
+      --primary-dark: #01579b;
+      --secondary: #2e7d32;
+      --agenda-red: #c5192d;
+      --accent: #ffb300;
+      --text: #1e293b;
+      --muted: #64748b;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header & Navigazione */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 20px 0 28px;
+    }
+
+    .nav-btn {
+      background: var(--card-bg);
+      border: 2px solid transparent;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(2, 136, 209, 0.35);
+    }
+
+    .nav-btn.agenda.active {
+      background: var(--agenda-red);
+      box-shadow: 0 6px 18px rgba(197, 25, 45, 0.35);
+    }
+
+    .nav-btn.quiz.active {
+      background: var(--secondary);
+      box-shadow: 0 6px 18px rgba(46, 125, 50, 0.35);
+    }
+
+    /* Area Mascotte PLASTY */
+    .plasty-stage {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+      border: 3px solid #e1f5fe;
+    }
+
+    @media (max-width: 680px) {
+      .plasty-stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .plasty-avatar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .plasty-svg {
+      width: 165px;
+      height: 195px;
+      animation: float 3.2s ease-in-out infinite;
+      cursor: pointer;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .plasty-arm-wave {
+      transform-origin: 145px 115px;
+      animation: wave 2s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(8deg); }
+      75% { transform: rotate(-12deg); }
+    }
+
+    .plasty-badge {
+      margin-top: 8px;
+      background: #e1f5fe;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.8px;
+    }
+
+    /* Fumetto di PLASTY */
+    .speech-bubble {
+      position: relative;
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 20px;
+      padding: 20px 24px;
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 40%;
+      border-width: 10px 14px 10px 0;
+      border-style: solid;
+      border-color: transparent #bae6fd transparent transparent;
+    }
+
+    @media (max-width: 680px) {
+      .speech-bubble::before {
+        display: none;
+      }
+    }
+
+    .speech-text {
+      font-size: 1.08rem;
+      color: #0f172a;
+      min-height: 68px;
+    }
+
+    .speech-controls {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .btn-small:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-small.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-small.secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* Sezioni Contenuto */
+    .section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      margin-bottom: 14px;
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+    }
+
+    .card.agenda-card h2 {
+      color: var(--agenda-red);
+    }
+
+    /* Griglia Codici Riciclo */
+    .codes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .code-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .code-box:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      background: #f0f9ff;
+    }
+
+    .code-num {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 36px;
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    .code-abbr {
+      font-weight: 800;
+      display: block;
+      font-size: 1rem;
+    }
+
+    .code-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Agenda 2030 Obiettivo 4 */
+    .sdg4-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--agenda-red);
+      color: #fff;
+      padding: 20px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+
+    .sdg4-number {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 1;
+      background: rgba(255,255,255,0.18);
+      padding: 14px 20px;
+      border-radius: 14px;
+    }
+
+    .targets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .target-card {
+      border-left: 5px solid var(--agenda-red);
+      background: #fff5f5;
+      padding: 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .target-card:hover {
+      transform: translateX(4px);
+    }
+
+    .target-card h3 {
+      color: var(--agenda-red);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    /* Quiz */
+    .quiz-progress {
+      background: #e2e8f0;
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .quiz-progress-bar {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .diploma {
+      text-align: center;
+      border: 4px dashed var(--accent);
+      background: #fffbeb;
+      padding: 28px;
+      border-radius: 20px;
+    }
+
+    .diploma h3 {
+      font-size: 1.6rem;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🌍 Impara con PLASTY</h1>
+      <p>Scopri i segreti della plastica, metti alla prova le tue conoscenze ed esplora l'Obiettivo 4 dell'Agenda 2030</p>
+    </header>
+
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('plastica', this)">🧴 Cos'è la Plastica</button>
+      <button class="nav-btn agenda" onclick="switchTab('agenda', this)">📚 Agenda 2030 - Punto 4</button>
+      <button class="nav-btn quiz" onclick="switchTab('quiz', this)">🎯 Quiz con PLASTY</button>
+    </nav>
+
+    <!-- Personaggio PLASTY -->
+    <section class="plasty-stage">
+      <div class="plasty-avatar" onclick="plastyRandomFact()" title="Cliccami per una curiosità!">
+        <svg class="plasty-svg" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+          <!-- Tappo -->
+          <rect x="78" y="12" width="44" height="18" rx="5" fill="#0288d1" />
+          <rect x="74" y="28" width="52" height="8" rx="4" fill="#01579b" />
+          <!-- Collo bottiglia -->
+          <path d="M80 36 L120 36 L138 68 L62 68 Z" fill="#b3e5fc" stroke="#0288d1" stroke-width="4" />
+          <!-- Corpo bottiglia -->
+          <rect x="55" y="66" width="90" height="125" rx="26" fill="#e1f5fe" stroke="#0288d1" stroke-width="4" />
+          <!-- Etichetta centrale -->
+          <rect x="59" y="102" width="82" height="46" fill="#4fc3f7" opacity="0.55" />
+          <!-- Riflesso luce -->
+          <path d="M68 78 Q68 120 68 165" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.8" />
+          <!-- Occhi -->
+          <circle id="eye-left" cx="84" cy="92" r="7" fill="#0f172a" />
+          <circle cx="86" cy="90" r="2.2" fill="#ffffff" />
+          <circle id="eye-right" cx="116" cy="92" r="7" fill="#0f172a" />
+          <circle cx="118" cy="90" r="2.2" fill="#ffffff" />
+          <!-- Guance -->
+          <ellipse cx="73" cy="103" rx="6" ry="3.5" fill="#f48fb1" opacity="0.7" />
+          <ellipse cx="127" cy="103" rx="6" ry="3.5" fill="#f48fb1" opacity="0.7" />
+          <!-- Bocca dinamica -->
+          <path id="plasty-mouth" d="M88 112 Q100 126 112 112" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
+          <!-- Braccio sinistro -->
+          <path d="M55 115 Q32 130 40 150" fill="none" stroke="#0288d1" stroke-width="6" stroke-linecap="round" />
+          <!-- Braccio destro che saluta -->
+          <g class="plasty-arm-wave">
+            <path d="M145 115 Q172 95 168 72" fill="none" stroke="#0288d1" stroke-width="6" stroke-linecap="round" />
+            <circle cx="168" cy="70" r="6" fill="#0288d1" />
+          </g>
+          <!-- Piedini -->
+          <path d="M82 191 L82 210 L70 210" fill="none" stroke="#01579b" stroke-width="6" stroke-linecap="round" />
+          <path d="M118 191 L118 210 L130 210" fill="none" stroke="#01579b" stroke-width="6" stroke-linecap="round" />
+        </svg>
+        <span class="plasty-badge">PLASTY</span>
+      </div>
+
+      <div class="speech-bubble">
+        <div class="speech-text" id="speech-text"></div>
+        <div class="speech-controls" id="speech-controls">
+          <button class="btn-small secondary" onclick="prevDialogue()">⬅️ Indietro</button>
+          <button class="btn-small" onclick="nextDialogue()">Avanti ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 1: COS'È LA PLASTICA -->
+    <section id="sec-plastica" class="section active">
+      <div class="card">
+        <h2>🧴 Cos'è la plastica e come riconoscerla</h2>
+        <p>La <strong>plastica</strong> è un materiale formato da lunghe catene di molecole chiamate <em>polimeri</em>, ricavate soprattutto dal petrolio o dal gas naturale. È leggera, resistente ed economica, ma se dispersa nell'ambiente può impiegare dai <strong>400 ai 1.000 anni</strong> per degradarsi, frammentandosi in microplastiche.</p>
+        <p style="margin-top:10px; color: var(--muted);">👇 Clicca su un simbolo di riciclo qui sotto per far spiegare a <strong>PLASTY</strong> dove si usa e come si smaltisce:</p>
+
+        <div class="codes-grid">
+          <div class="code-box" onclick="explainCode(1)">
+            <span class="code-num">1</span>
+            <span class="code-abbr">PET</span>
+            <span class="code-desc">Bottiglie d'acqua</span>
+          </div>
+          <div class="code-box" onclick="explainCode(2)">
+            <span class="code-num">2</span>
+            <span class="code-abbr">HDPE</span>
+            <span class="code-desc">Flaconi detersivi</span>
+          </div>
+          <div class="code-box" onclick="explainCode(3)">
+            <span class="code-num">3</span>
+            <span class="code-abbr">PVC</span>
+            <span class="code-desc">Tubi e pellicole</span>
+          </div>
+          <div class="code-box" onclick="explainCode(4)">
+            <span class="code-num">4</span>
+            <span class="code-abbr">LDPE</span>
+            <span class="code-desc">Sacchetti e buste</span>
+          </div>
+          <div class="code-box" onclick="explainCode(5)">
+            <span class="code-num">5</span>
+            <span class="code-abbr">PP</span>
+            <span class="code-desc">Vasetti yogurt</span>
+          </div>
+          <div class="code-box" onclick="explainCode(6)">
+            <span class="code-num">6</span>
+            <span class="code-abbr">PS</span>
+            <span class="code-desc">Polistirolo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2: AGENDA 2030 PUNTO 4 -->
+    <section id="sec-agenda" class="section">
+      <div class="card agenda-card">
+        <div class="sdg4-header">
+          <div class="sdg4-number">4</div>
+          <div>
+            <h2 style="color:#fff; margin:0;">Istruzione di qualità (Agenda 2030)</h2>
+            <p style="opacity:0.95; font-size:0.95rem;">Fornire un'educazione di qualità, equa ed inclusiva, e opportunità di apprendimento per tutti.</p>
+          </div>
+        </div>
+
+        <p style="margin-bottom:16px;">Perché <strong>PLASTY</strong> ti parla dell'<strong>Obiettivo 4</strong> dell'Agenda 2030 ONU? Perché la tutela dell'ambiente inizia proprio a scuola e nello studio! Clicca su un traguardo per ascoltare la spiegazione di PLASTY:</p>
+
+        <div class="targets-grid">
+          <div class="target-card" onclick="explainSDG('4.1')">
+            <h3>Traguardo 4.1 — Scuola per tutti</h3>
+            <p>Garantire che ogni ragazza e ragazzo completi l'istruzione primaria e secondaria gratuita, equa e di qualità.</p>
+          </div>
+          <div class="target-card" onclick="explainSDG('4.4')">
+            <h3>Traguardo 4.4 — Competenze per il futuro</h3>
+            <p>Aumentare il numero di giovani e adulti con competenze tecniche e professionali per lavori dignitosi e sostenibili.</p>
+          </div>
+          <div class="target-card" onclick="explainSDG('4.7')">
+            <h3>Traguardo 4.7 — Educazione ambientale</h3>
+            <p>Promuovere le conoscenze sullo <strong>sviluppo sostenibile</strong>, stili di vita responsabili, diritti umani e cittadinanza globale.</p>
+          </div>
+          <div class="target-card" onclick="explainSDG('4.a')">
+            <h3>Traguardo 4.a — Scuole sicure e verdi</h3>
+            <p>Costruire e adeguare strutture scolastiche inclusive, sicure e rispettose dell'ambiente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 3: QUIZ -->
+    <section id="sec-quiz" class="section">
+      <div class="card">
+        <h2>🎯 Sfida il Quiz di PLASTY</h2>
+        <div class="quiz-progress">
+          <div class="quiz-progress-bar" id="quiz-bar"></div>
+        </div>
+        <div id="quiz-area"></div>
+      </div>
+    </section>
+
+    <footer>
+      Progetto educativo su Plastica & Agenda 2030 (Obiettivo 4) • Pronto per GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    // Dialoghi guidati per sezione
+    const dialogues = {
+      plastica: [
+        "Ciao! Sono PLASTY! Sono una bottiglia in PET e sono qui per raccontarti la mia storia: lo sai che la plastica non è cattiva di per sé, ma diventa un problema quando finisce dispersa in natura?",
+        "La plastica nasce da polimeri, quasi sempre derivati dal petrolio. È leggera e resistente, ma se abbandonata in mare o nei boschi impiega centinaia di anni per decomporsi!",
+        "Per aiutarmi a rinascere usa la regola delle 3 R: Riduci gli oggetti usa e getta, Riutilizza borracce e contenitori, e Ricicla correttamente nel bidone giusto!"
+      ],
+      agenda: [
+        "Eccoci al Punto 4 dell'Agenda 2030 delle Nazioni Unite: Istruzione di Qualità! Sai perché un personaggio fatto di plastica tiene così tanto alla scuola?",
+        "Perché senza istruzione non possiamo capire come funziona il nostro pianeta! Il Traguardo 4.7 chiede proprio che ogni studente impari cos'è lo sviluppo sostenibile.",
+        "Quando studi scienze, tecnologia o educazione civica, impari a progettare materiali alternativi, ridurre gli sprechi e proteggere gli oceani. La conoscenza è il nostro superpotere!"
+      ],
+      quiz: [
+        "Benvenuto nel mio Quiz! Ho preparato 6 domande su plastica, riciclo e Obiettivo 4 dell'Agenda 2030. Sei pronto a metterti alla prova?"
+      ]
+    };
+
+    const codeDetails = {
+      1: "Codice 1 (PET - Polietilene Tereftalato): è il materiale di cui sono fatto io! Si usa per bottiglie d'acqua e bibite. È tra le plastiche più facili da riciclare per creare nuove bottiglie o pile!",
+      2: "Codice 2 (HDPE - Polietilene ad alta densità): è una plastica robusta usata per flaconi di shampoo, detersivi e tappi. Riciclandola si ottengono tubi, panchine e nuovi contenitori.",
+      3: "Codice 3 (PVC - Cloruro di polivinile): si trova nei tubi idraulici, infissi e alcune pellicole. È più complesso da riciclare e va conferito secondo le regole del tuo comune.",
+      4: "Codice 4 (LDPE - Polietilene a bassa densità): è morbido e flessibile, usato per sacchetti, pellicole per imballaggi e buste. Va sempre nella raccolta della plastica pulita!",
+      5: "Codice 5 (PP - Polipropilene): resiste bene al calore! Lo trovi nei vasetti dello yogurt, nei contenitori per alimenti e nei tappi. È molto ricercato nel riciclo.",
+      6: "Codice 6 (PS - Polistirene o polistirolo): usato per vaschette alimentari e imballaggi protettivi. È leggerissimo e vola via facilmente col vento: attenzione a non disperderlo!"
+    };
+
+    const sdgDetails = {
+      "4.1": "Traguardo 4.1: entro il 2030 tutti i bambini e i ragazzi del mondo devono poter andare a scuola gratuitamente e completare gli studi. Nessuno deve restare indietro!",
+      "4.4": "Traguardo 4.4: l'istruzione deve dare competenze pratiche e scientifiche per creare lavori verdi, come ingegneri del riciclo, ricercatori di bioplastiche e tecnici ambientali.",
+      "4.7": "Traguardo 4.7: è il cuore verde dell'Obiettivo 4! Stabilisce che tutti gli studenti devono ac
