@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+
+   <!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
@@ -617,4 +618,207 @@
     const sdgDetails = {
       "4.1": "Traguardo 4.1: entro il 2030 tutti i bambini e i ragazzi del mondo devono poter andare a scuola gratuitamente e completare gli studi. Nessuno deve restare indietro!",
       "4.4": "Traguardo 4.4: l'istruzione deve dare competenze pratiche e scientifiche per creare lavori verdi, come ingegneri del riciclo, ricercatori di bioplastiche e tecnici ambientali.",
-      "4.7": "Traguardo 4.7: è il cuore verde dell'Obiettivo 4! Stabilisce che tutti gli studenti devono ac
+      "4.7": "Traguardo 4.7: è il cuore verde dell'Obiettivo 4! Stabilisce che tutti gli studenti devono acquisire conoscenze per promuovere lo sviluppo sostenibile e la tutela della natura.",
+      "4.a": "Traguardo 4.a: anche gli edifici scolastici devono dare l'esempio! Scuole senza plastica monouso, con fontanelle per borracce e raccolta differenziata in ogni aula."
+    };
+
+    const randomFacts = [
+      "Lo sapevi? Con circa 20 bottiglie di plastica PET riciclate si può produrre una maglia in pile!",
+      "Curiosità: ogni anno milioni di tonnellate di plastica finiscono negli oceani, ma usare una borraccia salva in media oltre 150 bottiglie l'anno!",
+      "L'Agenda 2030 ha 17 Obiettivi: l'Obiettivo 4 (Istruzione di qualità) aiuta a raggiungere tutti gli altri, compreso l'Obiettivo 14 sulla vita sott'acqua!"
+    ];
+
+    const quizQuestions = [
+      {
+        q: "1. Da quale risorsa naturale viene ricavata la maggior parte della plastica tradizionale?",
+        options: ["Dal petrolio e dal gas naturale", "Dalla sabbia di mare", "Dalla cellulosa degli alberi"],
+        correct: 0,
+        feedback: "Esatto! La plastica convenzionale deriva principalmente dalla lavorazione del petrolio."
+      },
+      {
+        q: "2. Qual è l'obiettivo principale del Punto 4 dell'Agenda 2030?",
+        options: ["Eliminare tutte le auto", "Fornire un'istruzione di qualità, equa e inclusiva per tutti", "Costruire solo centrali eoliche"],
+        correct: 1,
+        feedback: "Perfetto! L'Obiettivo 4 mira a garantire un'educazione di qualità e opportunità di apprendimento per tutti."
+      },
+      {
+        q: "3. Cosa indica la sigla 'PET' con il numero 1 dentro il triangolo del riciclo?",
+        options: ["Un metallo leggero", "La plastica usata per le bottiglie d'acqua", "Carta plastificata non riciclabile"],
+        correct: 1,
+        feedback: "Bravissimo! Il PET (codice 1) è la plastica delle bottiglie ed è altamente riciclabile."
+      },
+      {
+        q: "4. Quale traguardo dell'Obiettivo 4 riguarda direttamente l'educazione allo sviluppo sostenibile?",
+        options: ["Traguardo 4.7", "Traguardo 1.2", "Traguardo 9.9"],
+        correct: 0,
+        feedback: "Ottima memoria! Il Traguardo 4.7 promuove conoscenze e competenze per lo sviluppo sostenibile."
+      },
+      {
+        q: "5. Quanto tempo può impiegare una bottiglia di plastica dispersa nell'ambiente a degradarsi?",
+        options: ["Circa 6 mesi", "Circa 5 anni", "Dai 400 ai 1.000 anni"],
+        correct: 2,
+        feedback: "Corretto! Per questo è fondamentale non abbandonare mai rifiuti nell'ambiente."
+      },
+      {
+        q: "6. Qual è la prima azione della regola delle 3 R per combattere l'inquinamento da plastica?",
+        options: ["Riduci (usare meno plastica monouso)", "Ricomprare", "Rottama"],
+        correct: 0,
+        feedback: "Grande! Ridurre alla fonte, ad esempio usando una borraccia riutilizzabile, è la scelta più efficace."
+      }
+    ];
+
+    let currentTab = "plastica";
+    let dialogueIndex = 0;
+    let typingTimer = null;
+    let currentQuestion = 0;
+    let score = 0;
+
+    function setMood(mood) {
+      const mouth = document.getElementById("plasty-mouth");
+      if (mood === "happy") {
+        mouth.setAttribute("d", "M86 110 Q100 130 114 110 Z");
+      } else if (mood === "surprised") {
+        mouth.setAttribute("d", "M95 114 A5 5 0 1 0 105 114 A5 5 0 1 0 95 114");
+      } else {
+        mouth.setAttribute("d", "M88 112 Q100 126 112 112");
+      }
+    }
+
+    function speak(text, mood = "normal") {
+      clearInterval(typingTimer);
+      setMood(mood);
+      const box = document.getElementById("speech-text");
+      box.textContent = "";
+      let i = 0;
+      typingTimer = setInterval(() => {
+        box.textContent += text.charAt(i);
+        i++;
+        if (i >= text.length) {
+          clearInterval(typingTimer);
+        }
+      }, 16);
+    }
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      dialogueIndex = 0;
+
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + tab).classList.add("active");
+
+      const controls = document.getElementById("speech-controls");
+      controls.style.display = tab === "quiz" ? "none" : "flex";
+
+      speak(dialogues[tab][0], "happy");
+
+      if (tab === "quiz") {
+        startQuiz();
+      }
+    }
+
+    function nextDialogue() {
+      const list = dialogues[currentTab];
+      if (dialogueIndex < list.length - 1) {
+        dialogueIndex++;
+        speak(list[dialogueIndex]);
+      } else {
+        speak("Hai letto tutti i miei consigli di questa sezione! Esplora le schede qui sotto o passa al Quiz!", "happy");
+      }
+    }
+
+    function prevDialogue() {
+      const list = dialogues[currentTab];
+      if (dialogueIndex > 0) {
+        dialogueIndex--;
+        speak(list[dialogueIndex]);
+      }
+    }
+
+    function explainCode(num) {
+      speak(codeDetails[num], "happy");
+    }
+
+    function explainSDG(code) {
+      speak(sdgDetails[code], "happy");
+    }
+
+    function plastyRandomFact() {
+      const fact = randomFacts[Math.floor(Math.random() * randomFacts.length)];
+      speak(fact, "surprised");
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const area = document.getElementById("quiz-area");
+      const bar = document.getElementById("quiz-bar");
+      bar.style.width = ((currentQuestion / quizQuestions.length) * 100) + "%";
+
+      if (currentQuestion >= quizQuestions.length) {
+        bar.style.width = "100%";
+        const msg = score >= 5
+          ? `Straordinario! Hai totalizzato ${score} su ${quizQuestions.length}! Sei un vero campione di sostenibilità e istruzione!`
+          : `Hai totalizzato ${score} su ${quizQuestions.length}! Rileggi le mie schede e riprova per migliorare il punteggio!`;
+        speak(msg, "happy");
+        area.innerHTML = `
+          <div class="diploma">
+            <h3>🏆 Diploma di Eco-Studente</h3>
+            <p>Rilasciato ufficialmente da <strong>PLASTY</strong></p>
+            <p style="font-size:1.2rem; margin:14px 0;">Punteggio finale: <strong>${score} / ${quizQuestions.length}</strong></p>
+            <button class="btn-small" onclick="startQuiz()">🔄 Gioca di nuovo</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = quizQuestions[currentQuestion];
+      area.innerHTML = `
+        <div class="quiz-question">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button class="option-btn" onclick="checkAnswer(${idx}, this)">${opt}</button>
+          `).join("")}
+        </div>
+        <div id="next-q-wrap" style="margin-top:18px; text-align:right; display:none;">
+          <button class="btn-small" onclick="nextQuestion()">Prossima domanda ➡️</button>
+        </div>
+      `;
+    }
+
+    function checkAnswer(selected, btn) {
+      const item = quizQuestions[currentQuestion];
+      const buttons = document.querySelectorAll(".option-btn");
+      buttons.forEach(b => b.disabled = true);
+
+      if (selected === item.correct) {
+        btn.classList.add("correct");
+        score++;
+        speak("🎉 " + item.feedback, "happy");
+      } else {
+        btn.classList.add("wrong");
+        buttons[item.correct].classList.add("correct");
+        speak("Ops! Non proprio. " + item.feedback, "surprised");
+      }
+
+      document.getElementById("next-q-wrap").style.display = "block";
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      renderQuestion();
+    }
+
+    // Messaggio iniziale all'avvio
+    window.onload = () => {
+      speak(dialogues.plastica[0], "happy");
+    };
+  </script>
+</body>
+</html>
